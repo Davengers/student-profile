@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ============================================= -->
+    <!-- SCREEN 1: GET STARTED PAGE                     -->
+    <!-- ============================================= -->
+    <section id="getStartedScreen" class="screen getstarted-screen active-screen">
+        <div class="ruled-bg"></div>
+        <div class="getstarted-content">
+            <p class="eyebrow">Digital Student Records</p>
+            <h1 class="getstarted-title"><br><span>My Student Profile</span></h1>
+            <p class="getstarted-sub">One place for your info, education, skills, projects, certificates, gallery and
+                resume — organized like a real student file, ready in minutes.</p>
+            <button id="getStartedBtn" class="btn-gold">Get Started →</button>
+        </div>
+        <div class="getstarted-card-preview">
+            <div class="mini-id-card">
+                <div class="mini-id-strip"></div>
+                <div class="mini-id-photo"></div>
+                <div class="mini-id-lines">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- SCREEN 2: DASHBOARD APP                        -->
+    <!-- ============================================= -->
+    <section id="dashboardScreen" class="screen dashboard-screen">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="brand">
+                    <span class="brand-mark">SP</span>
+                    <span class="brand-name">Student<br>Profile</span>
+                </div>
+
+                <div class="avatar-upload">
+                    <div class="avatar-frame" id="avatarFrame">
+                        <img id="avatarImg" src="" alt="" class="avatar-img hidden">
+                        <span class="avatar-placeholder" id="avatarPlaceholder">Add<br>Photo</span>
+                    </div>
+                    <label for="avatarInput" class="avatar-upload-btn">Upload Photo</label>
+                    <input type="file" id="avatarInput" accept="image/*" hidden>
+                    <p class="sidebar-name" id="sidebarName">Your Name</p>
+                    <p class="sidebar-course" id="sidebarCourse">Course · Year Level</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-panel="home">
+                    <span class="nav-ico">⌂</span> Home
+                </button>
+                <button class="nav-item" data-panel="about">
+                    <span class="nav-ico">☺</span> About Me
+                </button>
+                <button class="nav-item" data-panel="education">
+                    <span class="nav-ico">🎓</span> Education
+                </button>
+                <button class="nav-item" data-panel="skills">
+                    <span class="nav-ico">⚙</span> Skills
+                </button>
+                <button class="nav-item" data-panel="projects">
+                    <span class="nav-ico">▣</span> Projects
+                </button>
+                <button class="nav-item" data-panel="certificates">
+                    <span class="nav-ico">🏅</span> Certificates
+                </button>
+                <button class="nav-item" data-panel="gallery">
+                    <span class="nav-ico">▦</span> Gallery
+                </button>
+                <button class="nav-item" data-panel="resume">
+                    <span class="nav-ico">▤</span> Resume
+                </button>
+                <button class="nav-item" data-panel="contact">
+                    <span class="nav-ico">✉</span> Contact
+                </button>
+            </nav>
+
+            <button id="logoutBtn" class="logout-btn">⏻ Log Out</button>
+        </aside>
+
+        <!-- ===== MAIN AREA ===== -->
+        <main class="main-area">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+                <h2 class="panel-title" id="panelTitle">Home</h2>
+                <div class="topbar-right">
+                    <span class="status-chip">● Active</span>
+                    <span class="id-chip" id="idChip">ID No. 2540153</span>
+                </div>
+            </header>
+
+            <!-- CONTENT: PANELS (only one visible at a time, internal scroll only) -->
+            <div class="panel-viewport">
+
+                <!-- ---------- HOME / DASHBOARD OVERVIEW ---------- -->
+                <div class="panel active" id="panel-home">
+                    <div class="id-card">
+                        <div class="id-card-top">
+                            <span class="id-card-school">STUDENT PROFILE SYSTEM</span>
+                            <span class="id-card-status">ACTIVE</span>
+                        </div>
+                        <div class="id-card-body">
+                            <div class="id-card-photo" id="idCardPhotoWrap">
+                                <img id="idCardPhoto" src="" alt="" class="hidden">
+                                <span id="idCardPlaceholder">PHOTO</span>
+                            </div>
+                            <div class="id-card-info">
+                                <p class="id-card-label">Full Name</p>
+                                <p class="id-card-value" id="idCardName">Denver Dave Bello Ojeda</p>
+                                <p class="id-card-label">Bachelor in Information Teachnology &amp; 1st Year</p>
+                                <p class="id-card-value" id="idCardCourse">Course · Year Level </p>
+                                <p class="id-card-label">Motto</p>
+                                <p class="id-card-value id-card-motto" id="idCardMotto">"For with God nothing shall be
+                                    impossible."
+                                </p>
+                            </div>
+                        </div>
+                        <div class="id-card-barcode"></div>
+                    </div>
+
+                    <div class="home-grid">
+                        <div class="stat-card">
+                            <p class="stat-num">4</p>
+                            <p class="stat-label">Projects Logged</p>
+                        </div>
+                        <div class="stat-card">
+                            <p class="stat-num">6</p>
+                            <p class="stat-label">Certificates Earned</p>
+                        </div>
+                        <div class="stat-card">
+                            <p class="stat-num">12</p>
+                            <p class="stat-label">Gallery Photos</p>
+                        </div>
+                        <div class="stat-card">
+                            <p class="stat-num">100%</p>
+                            <p class="stat-label">Profile Complete</p>
+                        </div>
+                    </div>
+
+                    <div class="welcome-box">
+                        <h3>Welcome message</h3>
+                        <p>I am a dedicated and responsible student who is eager to learn, grow, and contribute
+                            positively. I strive to do my best in my studies, work well with others, and continuously
+                            improve my skills and knowledge..</p>
+                    </div>
+                </div>
+
+                <!-- ---------- ABOUT ME ---------- -->
+                <div class="panel" id="panel-about">
+                    <div class="card-grid">
+                        <div class="field-card">
+                            <label>Name: Denver Dave B. Ojeda</label>
+                        </div>
+                        <div class="field-card">
+                            <label>Age: 23 years old</label>
+                        </div>
+                        <div class="field-card">
+                            <label>Address: Castillo Village District, Mangagoy Bislig City. Surigao Del Sur</label>
+                        </div>
+                        <div class="field-card">
+                            <label>Course: BS Information Technology &amp; Year Level: 1st Year</label>
+                        </div>
+                        <div class="field-card">
+                            <label>Personal Motto: "For with God nothing shall be impossible"</label>
+                        </div>
+                    </div>
+                    <div class="text-card">
+                        <label>Short Biography</label>
+                        <textarea rows="4"
+                            placeholder="I am Denver Dave B. Ojeda, a 23-year-old first-year Bachelor of Science in Information Technology (BSIT) student from Castillo Village District, Mangagoy, Bislig City, Surigao del Sur. I am passionate about learning technology, programming, and web development. I enjoy improving my skills by creating projects, solving problems, and exploring new ideas in the field of information technology. I am a hardworking, responsible, and determined individual who is committed to continuous learning and personal growth...."></textarea>
+                    </div>
+                    <div class="text-card">
+                        <label>Career Goals</label>
+                        <textarea rows="3"
+                            placeholder="My goal is to become a successful Information Technology professional, specializing in software and web development. I aim to enhance my technical skills, gain valuable experience through real-world projects, and contribute to creating innovative technology solutions. In the future, I hope to build a stable career, continue learning new technologies, and use my knowledge to make a positive impact on my community and the IT industry...."></textarea>
+                    </div>
+                </div>
+
+                <!-- ---------- EDUCATION ---------- -->
+                <div class="panel" id="panel-education">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <h3>Elementary School</h3>
+                            <p>Mangagoy South Elem. School (2010-2016)</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <h3>High School</h3>
+                            <p>Tabon M. Estrella National High School (2016-2020)</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <h3>Senior High School</h3>
+                            <p>Tabon M. Estrella National High School (2020-2022)</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot current"></div>
+                            <h3>College (Current)</h3>
+                            <p>De La Salle John Bosco College</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ---------- SKILLS ---------- -->
+                <div class="panel" id="panel-skills">
+                    <div class="card-grid">
+                        <div class="info-card">
+                            <h3>Technical Skills</h3>
+                            <p>Web development, database management, etc.</p>
+                        </div>
+                        <div class="info-card">
+                            <h3>Programming Languages</h3>
+                            <div class="tags">
+                                <span class="tag">HTML/CSS</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">Python</span>
+                                <span class="tag">Java</span>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <h3>Software Applications</h3>
+                            <div class="tags">
+                                <span class="tag">MS Office</span>
+                                <span class="tag">Figma</span>
+                                <span class="tag">VS Code</span>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <h3>Soft Skills</h3>
+                            <div class="tags">
+                                <span class="tag">Communication</span>
+                                <span class="tag">Teamwork</span>
+                                <span class="tag">Time Management</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ---------- PROJECTS ---------- -->
+                <div class="panel" id="panel-projects">
+                    <div class="card-grid two-col">
+                        <div class="project-card">
+                            <div class="project-thumb" data-upload-target="project1">
+                                <img src="" alt="" class="hidden">
+                                <span class="upload-hint">Click to upload screenshot</span>
+                                <input type="file" accept="image/*" class="thumb-input" hidden>
+                            </div>
+                            <div class="project-body">
+                                <span class="chip chip-ongoing">Ongoing</span>
+                                <h3>Project Title: Student Profile Website</h3>
+                                <p>A responsive personal porfolio website developed using HTML, CSS and JavaScript.</p>
+                                <div class="tags">
+                                    <span class="tag">React</span>
+                                    <span class="tag">Node.js</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-card">
+                            <div class="project-thumb" data-upload-target="project2">
+                                <img src="" alt="" class="hidden">
+                                <span class="upload-hint">Click to upload screenshot</span>
+                                <input type="file" accept="image/*" class="thumb-input" hidden>
+                            </div>
+                            <div class="project-body">
+                                <span class="chip chip-done">Completed</span>
+                                <h3>Project Title: Discrete Mathematics Learning Website</h3>
+                                <p>An educational website created to help students understand Set Theory, Functions,
+                                    Logic, and Graph.</p>
+                                <div class="tags">
+                                    <span class="tag">HTML</span>
+                                    <span class="tag">CSS</span>
+                                    <span class="tag">JS</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ---------- CERTIFICATES ---------- -->
+                <div class="panel" id="panel-certificates">
+                    <div class="card-grid">
+                        <div class="info-card">
+                            <h3>Trainings Attended</h3>
+                            <p>Computer Hardware and Software Fundamenrals - (2025).</p>
+                        </div>
+                        <div class="info-card">
+                            <h3>Seminars &amp; Workshops</h3>
+                            <p>Seminar on Emerging Technology in Information Technology.</p>
+                        </div>
+                        <div class="info-card">
+                            <h3>Certificates Earned</h3>
+                            <p>Cybersecurity Awareness Training Certificate .</p>
+                        </div>
+                        <div class="info-card">
+                            <h3>Academic Awards</h3>
+                            <p>Certificate of Recognition of Outstanding Performance.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ---------- GALLERY ---------- -->
+                <div class="panel" id="panel-gallery">
+                    <label for="galleryInput" class="gallery-upload-btn">＋ Add Photos</label>
+                    <input type="file" id="galleryInput" accept="image/*" multiple hidden>
+                    <div class="gallery-grid" id="galleryGrid">
+                        <!-- uploaded gallery photos are inserted here by script.js -->
+                    </div>
+                </div>
+
+                <!-- ---------- RESUME ---------- -->
+                <div class="panel" id="panel-resume">
+                    <div class="resume-box">
+                        <p>Upload your resume so visitors can view or download it.</p>
+                        <label for="resumeInput" class="btn-gold">Upload Resume (PDF)</label>
+                        <input type="file" id="resumeInput" accept="application/pdf" hidden>
+                        <p class="resume-filename" id="resumeFilename">No file uploaded yet.</p>
+                        <div class="text-card">
+                            <label>Work Experience</label>
+                            <textarea rows="3" placeholder="List any work experience here (if applicable)."></textarea>
+                        </div>
+                        <div class="text-card">
+                            <label>References</label>
+                            <textarea rows="2" placeholder="Available upon request (optional)."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ---------- CONTACT ---------- -->
+                <div class="panel" id="panel-contact">
+                    <div class="card-grid two-col">
+                        <div class="field-card">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="ojedadenverdave@gmail.com">
+                        </div>
+                        <div class="field-card">
+                            <label>Mobile Number</label>
+                            <input type="text" placeholder="0993 146 7578">
+                        </div>
+                        <div class="field-card">
+                            <label>Facebook Profile</label>
+                            <input type="text" placeholder="facebook.com/denverdave.ojeda">
+                        </div>
+                        <div class="field-card">
+                            <label>LinkedIn Profile (Optional)</label>
+                            <input type="text" placeholder="linkedin.com/in/yourprofile">
+                        </div>
+                    </div>
+                    <button class="btn-gold" id="saveContactBtn">Save Contact Info</button>
+                    <p class="save-status" id="contactSaveStatus"></p>
+                </div>
+
+            </div>
+        </main>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
